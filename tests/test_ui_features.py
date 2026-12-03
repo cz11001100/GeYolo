@@ -250,6 +250,7 @@ class XAnyLaunchConfigTests(unittest.TestCase):
     def test_manual_mode_has_no_custom_model(self):
         config = prepare_launch(str(self.exe), None, root=str(self.root),
                                work_dir=str(self.root / "xanylabeling"))
+        self.assertTrue(os.path.isdir(os.path.join(config.home_dir, "Desktop")))
         self.assertEqual(config.display_name, "纯手工标注（无预标注模型）")
         self.assertEqual(config.model_config_path, "")
         app_config = yaml.safe_load(Path(config.app_config_path).read_text(

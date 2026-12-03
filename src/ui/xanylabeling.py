@@ -130,6 +130,10 @@ def prepare_launch(executable, model_path=None, root=None, work_dir=None):
     os.makedirs(profile_dir, exist_ok=True)
     os.makedirs(annotation_dir, exist_ok=True)
     os.makedirs(home_dir, exist_ok=True)
+    # X 的文件选择器会访问 HOME\Desktop/Documents/Downloads；
+    # HOME 被重定向后这些目录不存在，会弹“位置不可用”。
+    for name in ("Desktop", "Documents", "Downloads"):
+        os.makedirs(os.path.join(home_dir, name), exist_ok=True)
 
     with open(labels_path, "w", encoding="utf-8") as handle:
         handle.write("\n".join(classes) + "\n")

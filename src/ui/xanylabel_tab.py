@@ -488,9 +488,15 @@ class XAnyLabelTab(QWidget):
         finally:
             QApplication.restoreOverrideCursor()
         self._append_log(result.summary() + "\n")
-        QMessageBox.information(
-            self, "导入完成",
-            result.summary() + "\n\nX 若已打开，请重启或刷新文件列表。")
+        message = result.summary()
+        if (result.skipped and not any(
+                (result.images, result.xml, result.json, result.txt))):
+            message += ("\n\n这些同名文件已经在当前项目里，本次没有新增。"
+                        "X 若未显示，请重启或刷新文件列表；"
+                        "如需覆盖，请先删除目标目录中的同名文件。")
+        else:
+            message += "\n\nX 若已打开，请重启或刷新文件列表。"
+        QMessageBox.information(self, "导入完成", message)
 
     def _xml_to_xjson(self):
         try:
