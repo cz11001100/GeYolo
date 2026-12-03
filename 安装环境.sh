@@ -92,4 +92,8 @@ else:
 PY
 
 echo
+echo "[集成] 安装 X-AnyLabeling（独立 xanylabel 环境，需联网，首次约几百 MB）..."
+"$PY" scripts/install_xanylabel.py || echo "[警告] X-AnyLabeling 安装失败，可稍后运行 \"$PY\" scripts/install_xanylabel.py 重试。"
+
+echo
 echo "[完成] 运行 ./启动工作台.sh 启动；脚本不会自动连接相机或机械臂。"
