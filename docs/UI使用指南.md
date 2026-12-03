@@ -4,7 +4,7 @@
 
 支持 Windows 与 Ubuntu 22.04 x86-64，Python 基线为 3.10；不承诺 ARM。
 
-**Windows**：双击 `安装环境.bat`，再双击 `启动工作台.bat`。启动脚本会直接进入「AI 标注」并尝试打开 X-AnyLabeling。安装使用 `requirements-windows.txt`（CUDA 126）；启动优先使用 `yolo` conda 环境，其次使用项目 `.venv`，无需手动 activate。
+**Windows**：双击 `安装环境.bat`，再双击 `启动工作台.bat`。启动脚本会直接进入「AI 标注」并尝试打开 X-AnyLabeling。安装使用 `requirements-windows.txt`（CUDA 126）；启动优先使用 `yolo` conda 环境，其次使用项目 `.venv`，无需手动 activate。X-AnyLabeling 是可选组件：`安装环境.bat` 末尾会询问是否安装（独立 `xanylabel` 环境，Python 3.11 + anylabeling 0.4.43，需联网），也可单独双击 `安装X标注环境.bat`；不装不影响其它页面。
 
 **Ubuntu**：
 
@@ -280,7 +280,7 @@ config/calibration_results/dual_arm_<来源>.yaml
 
 ### 3.2 AI 标注（X-AnyLabeling）
 
-1. `启动工作台.bat` 会自动进入本页并尝试启动 X-AnyLabeling；也可以手动点击「启动 X-AnyLabeling」。Windows 下默认尝试把 X 主窗口嵌入工作台，成功后自动最大化窗口、收起启动配置和日志，只保留顶部工具条，X 占满页面。失败或超时会自动保留为独立窗口，可点「嵌入窗口」重试。
+1. `启动工作台.bat` 会自动进入本页并尝试启动 X-AnyLabeling；也可以手动点击「启动 X-AnyLabeling」。若还没装 X，先运行 `安装X标注环境.bat`（它只建独立的 `xanylabel` 环境，不会装进 `yolo`）。Windows 下默认尝试把 X 主窗口嵌入工作台，成功后自动最大化窗口、收起启动配置和日志，只保留顶部工具条，X 占满页面。失败或超时会自动保留为独立窗口，可点「嵌入窗口」重试。
 2. 工作台只打开 `dataset/images` 根目录，自动写入九类标签和隔离配置，不会把 `train/val` 副本当作待标注图片。
 3. 当前项目的 `weights/*/best.onnx` 会自动出现在模型下拉；也可以选择任意 ONNX。没有 ONNX 时选「不使用模型（纯手工标注）」仍可正常启动，并在 X 的 Auto Labeling 里改用内置 YOLOv8（COCO 80 类，含 car/bus/truck），首次使用会联网下载模型。
 4. 有本地模型时，在 X 的 **Auto Labeling** 中选择 **(User) GeYolo … YOLO ONNX** 运行推理；无模型时手工画框或用内置 COCO 模型预标注。

@@ -65,6 +65,15 @@ echo [可选] 海康 MVS 检查（缺失不影响电脑摄像头和其他功能）
 if defined PY ("%PY%" scripts\check_mvs.py) else (python scripts\check_mvs.py)
 
 echo.
+echo.
+echo [可选] 安装 X-AnyLabeling 标注工具（独立 xanylabel 环境，需联网）
+choice /c YN /n /m "是否现在安装？[Y/N] "
+if errorlevel 2 goto skip_xanylabel
+echo [信息] 安装 X-AnyLabeling（首次约几百 MB）...
+if defined PY ("%PY%" scripts\install_xanylabel.py) else (python scripts\install_xanylabel.py)
+if errorlevel 1 echo [警告] X-AnyLabeling 安装失败，可稍后双击 安装X标注环境.bat 重试。
+:skip_xanylabel
+
 echo 完成后双击 启动工作台.bat。
 echo 注意：脚本只安装 pip 依赖，不安装相机 SDK 或 USB 驱动。
 echo   1. 2D 相机安装官方 MVS；也可把 MVS\MvImport 和 MVS\Runtime\Win64_x64 放到项目根目录。
